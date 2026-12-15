@@ -10,6 +10,14 @@ services:
     volumes:
       - caddy_data:/data
       - caddy_config:/config
+      - type: bind
+        source: ../../paper-diary/paper-diary.html
+        target: /srv/paper/index.html
+        read_only: true
+        bind:
+          create_host_path: false
+    depends_on:
+      - sushi
     restart: unless-stopped
 
   sushi:

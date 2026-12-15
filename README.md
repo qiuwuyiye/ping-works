@@ -51,12 +51,12 @@ paper-diary/
 su-shi-poetry-map/
 ```
 
-地图需要初始化子模块并准备 `su-shi-poetry-map/corpus.db`（见地图 README）。将 `abracadabra.wang`、`sushi.abracadabra.wang` 和 `paper.abracadabra.wang` 的 DNS 指向服务器，开放 TCP 80/443。不要同时把同一个域名绑定到 EdgeOne 和此服务器。
+准备好 `su-shi-poetry-map/corpus.db`（从 `data-v1` Release 下载或从本地上传）。将 `abracadabra.wang`、`www.abracadabra.wang`、`sushi.abracadabra.wang` 和 `paper.abracadabra.wang` 的 DNS A 记录指向服务器公网 IP，防火墙放行 TCP 80/443。不要同时把同一个域名绑定到 EdgeOne 和此服务器。
 
 ```sh
 docker compose -f infrastructure/compose.yaml up -d --build
 ```
 
-Caddy 管理 HTTPS：主域提供作品目录，`sushi` 转发到带只读语料库的完整地图，`paper` 仅提供两篇论文的公开试读。不会挂载 Paper Diary 的工作目录，也不会代理本机 Cursor。只更新门户时可运行 `docker compose -f infrastructure/compose.yaml up -d --build caddy`。
+Caddy 自动申请并续期 HTTPS 证书：主域提供作品目录（`www` 自动 301 到主域），`sushi` 转发到带只读 76 万首 SQLite 语料库的完整地图，`paper` 以只读单文件挂载提供真实的 `paper-diary/paper-diary.html` 完整界面（不暴露本机 Cursor API）。只更新门户时可运行 `docker compose -f infrastructure/compose.yaml up -d --build caddy`。
 
 [官方快速部署](https://cloud.tencent.com/document/product/1552/119338) · [配置文件](https://cloud.tencent.com/document/product/1552/127389) · [直接上传](https://cloud.tencent.com/document/product/1552/127371) · [自定义域名](https://cloud.tencent.com/document/product/1552/127404)
