@@ -13,19 +13,23 @@ python3 -m http.server 8787 --bind 127.0.0.1 --directory website/dist
 
 打开 <http://127.0.0.1:8787/>。`--preview` 让有试读页的卡片链接到站内 `/sushi/`、`/paper/`，不依赖公网子域名；不加该选项则链接到清单中的正式 `url`。两种构建均保留原试读地址。修改后重新构建并刷新。可选：另一个终端执行 `(cd website && python3 check.py)`，用 Playwright 和 Chrome 检查预览版的布局和交互。
 
-## 发布到 EdgeOne Makers 免费版
+## 发布到 EdgeOne Pages（独立仓库模式）
 
-**Git 集成**：只导入 `qiuwuyiye/ping-works` 仓库，不上传父目录。Makers 框架选「其他」，根目录 `./`，无需安装依赖。`edgeone.json` 已指定预览版构建命令和产物 `website/dist`。确认空间绑定免费版。两个子域名独立上线后，可去掉构建命令的 `--preview`，让卡片直达正式作品。
+按独立仓库架构，在 EdgeOne Pages 中分别导入 3 个仓库并绑定对应域名：
 
-**备选直接上传**：将 `abracadabra.zip` 拖到“直接上传”。每次更新重新生成压缩包，选择“新建部署”。直接上传的项目后续不能原地改成 Git 集成。重新打包：
+1. **主站门户**：导入 `qiuwuyiye/ping-works` → 绑定 `abracadabra.wang`（`edgeone.json` 构建 `node website/build.mjs` → `./website/dist`，首页卡片直达两个独立子域名）。
+2. **苏轼诗词地图**：导入 `qiuwuyiye/su-shi-poetry-map` → 绑定 `sushi.abracadabra.wang`（`edgeone.json` 构建静态产物 `./dist`）。
+3. **Paper Diary**：导入 `qiuwuyiye/paper-diary` → 绑定 `paper.abracadabra.wang`（`edgeone.json` 构建静态产物 `./dist`）。
+
+框架均选「其他」，根目录 `./`。若域名未做 ICP 备案，区域选「全球可用区（不含中国大陆）」。
+
+**备选直接上传**：若手动上传主站压缩包，重新打包命令为：
 
 ```sh
-node website/build.mjs --preview
+node website/build.mjs
 (cd website/dist && python3 -m zipfile -c ../abracadabra.zip *)
 python3 -m zipfile -t website/abracadabra.zip
 ```
-
-只选择一种发布方式。站点入口是 ZIP 最外层的 `index.html`。不要上传整个工作区、论文备份、私人笔记、账号信息或本地服务代码。
 
 ## 域名配置（DNSPod）
 
