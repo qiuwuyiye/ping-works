@@ -1,0 +1,25 @@
+abracadabra.wang {
+	root * /srv/portal
+	encode zstd gzip
+	file_server
+}
+
+sushi.abracadabra.wang {
+	reverse_proxy sushi:8765
+}
+
+# Only the public reading sample is served here, never the local Cursor API.
+paper.abracadabra.wang {
+	root * /srv/portal
+	encode zstd gzip
+	handle / {
+		rewrite * /paper/index.html
+		file_server
+	}
+	handle /assets/* {
+		file_server
+	}
+	handle {
+		respond 404
+	}
+}

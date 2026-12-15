@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <link rel="icon" href="/assets/mark.svg">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="{{homeUrl}}"><img src="/assets/mark.svg" width="34" height="34" alt="">abracadabra</a>
+    <nav aria-label="主导航">
+      {{nav}}
+      <button id="info" aria-haspopup="dialog">关于</button>
+      <button id="theme" class="icon" aria-label="夜间模式" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      </button>
+    </nav>
+  </header>
+  <main class="wrap">{{content}}</main>
+  <footer class="wrap"><span>© 2026 abracadabra</span><a href="https://github.com/qiuwuyiye">GitHub · qiuwuyiye</a></footer>
+  <dialog aria-labelledby="about-title">
+    <form method="dialog"><button class="icon" aria-label="关闭">×</button></form>
+    <img src="/assets/mark.svg" width="36" alt="">
+    <h2 id="about-title">关于 abracadabra</h2>
+    <p>abracadabra 是一句让东西凭空出现的咒语。对我来说，写代码也有点像这样。</p>
+    <p>读到东坡的词，想知道他当时在哪里，就做一张地图。读完论文，想给几个月后的自己留个线索，就做一本阅读手记。</p>
+    <p>这里是这些小工具的公开试用版。你可以随意翻看，体验中的标记只留在当前页面。</p>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+  <defs>
+    <pattern id="grid" patternUnits="userSpaceOnUse" width="38" height="38">
+      <path fill="none" stroke="#9ca9d7" stroke-width="1.2" d="M38 0H0v38"/>
+    </pattern>
+    <filter id="shadow" x="-40%" y="-40%" width="200%" height="200%">
+      <feDropShadow dx="3" dy="8" stdDeviation="9" flood-color="#19295b" flood-opacity=".27"/>
+    </filter>
+    <linearGradient id="blue" x2="1" y2="1"><stop stop-color="#e3e9ff"/><stop offset="1" stop-color="#a6b9f8"/></linearGradient>
+    <linearGradient id="paper"><stop stop-color="#eff0f5"/><stop offset=".15" stop-color="#fff"/><stop offset="1" stop-color="#f8f8f4"/></linearGradient>
+    <pattern id="lines" width="194" height="14" patternUnits="userSpaceOnUse">
+      <path d="M0 7h34m4 0h19m4 0h53m4 0h24m4 0h14m4 0h30" stroke="#8f96a7" stroke-width="4"/>
+    </pattern>
+    <g id="node"><rect x="-19" y="-15" width="38" height="30" rx="4" fill="#bac9fc" stroke="#243569" stroke-width="2"/></g>
+  </defs>
+  <rect width="960" height="540" fill="url(#blue)"/>
+  <rect width="960" height="540" fill="url(#grid)" opacity=".75"/>
+  <g filter="url(#shadow)" transform="rotate(10 480 335)">
+    <rect x="230" y="83" width="534" height="670" fill="#e9ecff"/>
+    <rect x="219" y="79" width="528" height="670" fill="url(#paper)"/>
+  </g>
+  <g transform="rotate(-8 475 296)">
+    <rect x="191" y="55" width="555" height="648" fill="url(#paper)" filter="url(#shadow)"/>
+    <path d="M232 112H706" stroke="#191d32" stroke-width="5"/>
+    <path d="M232 178H706" stroke="#191d32" stroke-width="1.8"/>
+    <text x="469" y="156" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="36" fill="#1b2033">Attention Is All You Need</text>
+    <path d="M648 55h46v67l-23-15-23 15Z" fill="#354fde"/>
+    <text x="469" y="210" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="#384052">A. Vaswani et al.   ·   2017</text>
+    <g font-family="Georgia,serif" font-size="20" font-weight="bold" fill="#20243a">
+      <text x="235" y="258">Abstract</text><text x="235" y="448">1   Introduction</text>
+    </g>
+    <path d="M233 274h206v131H233zM233 460h206v121H233zM482 475h216v131H482z" fill="url(#lines)"/>
+    <path d="M230 302h195m-196 14h148" stroke="#ffe86b" stroke-width="13" opacity=".76" style="mix-blend-mode:multiply"/>
+    <g transform="translate(584 400)">
+      <path fill="none" stroke="#253c9a" stroke-width="2" d="M-80 0V-73M0 0v-73M80 0v-73M-80 0 80-73M80 0-80-73M0 0l80-73M0 0l-80-73M0-73l80 73M0-73l-80 73M-80-73l80-57 80 57M0-73v-57"/>
+      <use href="#node" x="-80"/><use href="#node"/><use href="#node" x="80"/>
+      <use href="#node" x="-80" y="-73"/><use href="#node" y="-73"/><use href="#node" x="80" y="-73"/>
+      <rect x="-57" y="-147" width="114" height="30" rx="5" fill="#ffdc79" stroke="#243569" stroke-width="2"/>
+      <text y="44" text-anchor="middle" fill="#393e55" font-family="Georgia,serif" font-style="italic" font-size="15">Self-Attention</text>
+    </g>
+    <g stroke="#3551d5" fill="none" stroke-linecap="round" stroke-width="4">
+      <path d="M399 162q74-4 164 0M168 284q-7 50 42 41l-13 12m13-12-13-10"/>
+      <path d="M306 254c27-32-87-25-86 1 0 20 82 15 96-3 12-16-59-18-74-7"/>
+    </g>
+  </g>
+  <g stroke="#3047cb" stroke-linecap="round" stroke-linejoin="round" stroke-width="5" fill="none">
+    <path d="M106 162l-11-32m27 22 7-36m-41 63-30-11M802 274q73-42 70-1c-1 27-38 15-17-24q11-20 43-30m-96 55 24 5m-24-5 8-20"/>
+    <path d="M807 99q1 29 24 34-26 2-30 29-2-27-22-32 22-3 28-31Z"/>
+  </g>
+</svg>

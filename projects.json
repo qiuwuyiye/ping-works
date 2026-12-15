@@ -1,0 +1,24 @@
+[
+  {
+    "slug": "sushi",
+    "title": "苏轼诗词地图",
+    "category": "人文 · 地理",
+    "description": "从杭州到惠州，沿着东坡的足迹读诗词。",
+    "cover": "landscape.svg",
+    "directory": "su-shi-poetry-map",
+    "localUrl": "http://127.0.0.1:8766/",
+    "url": "https://sushi.abracadabra.wang/",
+    "hasPreview": true
+  },
+  {
+    "slug": "paper",
+    "title": "Paper Diary",
+    "category": "阅读 · 研究",
+    "description": "用一张导读卡，读懂一篇论文的核心想法。",
+    "cover": "paper.svg",
+    "directory": "paper-diary",
+    "localUrl": "http://127.0.0.1:8765/",
+    "url": "https://paper.abracadabra.wang/",
+    "hasPreview": true
+  }
+]

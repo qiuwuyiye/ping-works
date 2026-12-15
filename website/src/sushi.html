@@ -1,0 +1,35 @@
+<section class="demo">
+  <h1>苏轼诗词地图</h1>
+  <p>三城选读 · 选一处地名，读一段东坡当时写下的诗词。</p>
+  <div class="spread">
+    <div class="map" role="group" aria-label="三城行迹示意">
+      <svg viewBox="0 0 500 400" aria-hidden="true">
+        <path d="M391 95 Q272 151 180 134 T169 305"/>
+      </svg>
+      <button data-page="hangzhou" style="left:78.2%;top:23.75%" aria-pressed="false">杭州</button>
+      <button data-page="huangzhou" style="left:36%;top:33.5%" aria-pressed="true">黄州</button>
+      <button data-page="huizhou" style="left:33.8%;top:76.25%" aria-pressed="false">惠州</button>
+      <small>行迹示意 · 非等比例</small>
+    </div>
+    <div aria-live="polite">
+      <article id="hangzhou" hidden>
+        <small>1073 年 · 杭州</small>
+        <h2>饮湖上初晴后雨·其二</h2>
+        <blockquote>水光潋滟晴方好，山色空蒙雨亦奇。<br>欲把西湖比西子，淡妆浓抹总相宜。</blockquote>
+        <p>苏轼第一次在杭州任职时，在西湖边喝着酒等来了一场雨。晴天的水光和雨中的山色，他一样也不想舍掉。</p>
+      </article>
+      <article id="huangzhou">
+        <small>1082 年 · 黄州</small>
+        <h2>定风波·莫听穿林打叶声</h2>
+        <blockquote>莫听穿林打叶声，何妨吟啸且徐行。<br>竹杖芒鞋轻胜马，谁怕？<br>一蓑烟雨任平生。</blockquote>
+        <p>词前小序记下了这场雨的地点：沙湖道中。雨具已经先走，同行的人都很狼狈，苏轼却在雨里找到自己的步速。</p>
+      </article>
+      <article id="huizhou" hidden>
+        <small>1096 年 · 惠州</small>
+        <h2>惠州一绝</h2>
+        <blockquote>罗浮山下四时春，卢橘杨梅次第新。<br>日啖荔枝三百颗，不辞长作岭南人。</blockquote>
+        <p>来到岭南，苏轼用水果记下时令。山下的卢橘和杨梅轮番成熟，最后出场的荔枝，成了想留下来的理由。</p>
+      </article>
+    </div>
+  </div>
+</section>

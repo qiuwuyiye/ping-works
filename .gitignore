@@ -1,0 +1,7 @@
+dist/
+*.zip
+.DS_Store
+.edgeone/
+.env*
+.preview/
+.local/

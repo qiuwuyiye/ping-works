@@ -1,0 +1,22 @@
+<section class="hero">
+  <div>
+    <h1>把想法变成<em>魔法<svg viewBox="0 0 180 17" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14Q63 -2 176 6Q97 3 26 15" /></svg></em>。</h1>
+    <p>为自己的好奇心写一些小工具，关于阅读、探索和日常。</p>
+  </div>
+  <img class="magic" src="/assets/magic.svg" width="440" height="282" alt="">
+</section>
+<section id="works" aria-labelledby="works-title">
+  <div class="section-head">
+    <h2 id="works-title">作品集 <sup>{{count}}</sup></h2>
+    <div class="rule"></div>
+    <div class="switch" role="group" aria-label="展示方式">
+      <button class="icon" data-view="grid" aria-label="网格视图" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="grid-icon"><rect x="3" y="3" width="7.5" height="7.5" rx="1.4"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.4"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.4"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.4"/></svg>
+      </button>
+      <button class="icon" data-view="list" aria-label="列表视图" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="gallery">{{projects}}</div>
+</section>

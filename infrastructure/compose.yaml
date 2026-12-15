@@ -1,0 +1,28 @@
+name: ping-works
+services:
+  caddy:
+    build:
+      context: ..
+      dockerfile: infrastructure/Dockerfile
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    restart: unless-stopped
+
+  sushi:
+    build: ../../su-shi-poetry-map
+    volumes:
+      - type: bind
+        source: ../../su-shi-poetry-map/corpus.db
+        target: /app/corpus.db
+        read_only: true
+        bind:
+          create_host_path: false
+    restart: unless-stopped
+
+volumes:
+  caddy_data:
+  caddy_config:

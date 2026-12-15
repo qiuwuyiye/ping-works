@@ -1,0 +1,58 @@
+# abracadabra.wang
+
+个人作品门户。`website/` 存放首页和公开试读，`projects.json` 登记各独立项目。可以用 EdgeOne / GitHub Pages 部署一个静态预览，也可以用 `infrastructure/` 自托管主域名和两个子域名。
+
+## 本地预览
+
+在本目录使用 Node.js 20+ 和 Python 3，无需安装前端依赖。日常使用 `node website/build.mjs --local`，再把静态服务器指向 `website/.local`，两张卡片会直达本机完整项目；不会改变发布目录。单独检查公开试读时用：
+
+```sh
+node website/build.mjs --preview
+python3 -m http.server 8787 --bind 127.0.0.1 --directory website/dist
+```
+
+打开 <http://127.0.0.1:8787/>。`--preview` 让有试读页的卡片链接到站内 `/sushi/`、`/paper/`，不依赖公网子域名；不加该选项则链接到清单中的正式 `url`。两种构建均保留原试读地址。修改后重新构建并刷新。可选：另一个终端执行 `(cd website && python3 check.py)`，用 Playwright 和 Chrome 检查预览版的布局和交互。
+
+## 发布到 EdgeOne Makers 免费版
+
+**Git 集成**：只导入 `qiuwuyiye/ping-works` 仓库，不上传父目录。Makers 框架选「其他」，根目录 `./`，无需安装依赖。`edgeone.json` 已指定预览版构建命令和产物 `website/dist`。确认空间绑定免费版。两个子域名独立上线后，可去掉构建命令的 `--preview`，让卡片直达正式作品。
+
+**备选直接上传**：将 `abracadabra.zip` 拖到“直接上传”。每次更新重新生成压缩包，选择“新建部署”。直接上传的项目后续不能原地改成 Git 集成。重新打包：
+
+```sh
+node website/build.mjs --preview
+(cd website/dist && python3 -m zipfile -c ../abracadabra.zip *)
+python3 -m zipfile -t website/abracadabra.zip
+```
+
+只选择一种发布方式。站点入口是 ZIP 最外层的 `index.html`。不要上传整个工作区、论文备份、私人笔记、账号信息或本地服务代码。
+
+## 域名配置（DNSPod）
+
+1. 注册审核不等于 ICP 备案。未备案时选「全球可用区（不含中国大陆）」，含大陆节点需要先完成备案。平台默认域名的访问有限制，使用控制台预览链接检查构建，不用作长期分享地址。
+2. Makers → 域名管理 → 添加 `abracadabra.wang`，按提示验证归属。到 DNSPod 为根域名（主机记录 `@`）添加平台实际分配的 CNAME。若存在同名冲突，先确认原记录用途，不直接覆盖。无需泛解析。
+3. 待域名生效，确认免费 HTTPS 证书已签发，访问 `https://abracadabra.wang/`、`/sushi/`、`/paper/` 并分别刷新。检查手机网络访问和 PDF 跳转。
+
+## 新增作品
+
+在工作区创建同级仓库并部署，再往 `projects.json` 添加唯一的 `slug`、同级目录名 `directory`、`title`、`category`、`description`、`cover` 和正式 HTTPS `url`。封面放在 `website/src/` 中，建议 16:9。仅在需要随门户提供试读时设置 `hasPreview: true` 并放入 `website/src/<slug>.html`；纯外链项目不需要页面模板。
+
+## 自托管：主域名 + 独立子域名
+
+在服务器上保持三个独立仓库同级：
+
+```text
+ping-works/
+paper-diary/
+su-shi-poetry-map/
+```
+
+地图需要初始化子模块并准备 `su-shi-poetry-map/corpus.db`（见地图 README）。将 `abracadabra.wang`、`sushi.abracadabra.wang` 和 `paper.abracadabra.wang` 的 DNS 指向服务器，开放 TCP 80/443。不要同时把同一个域名绑定到 EdgeOne 和此服务器。
+
+```sh
+docker compose -f infrastructure/compose.yaml up -d --build
+```
+
+Caddy 管理 HTTPS：主域提供作品目录，`sushi` 转发到带只读语料库的完整地图，`paper` 仅提供两篇论文的公开试读。不会挂载 Paper Diary 的工作目录，也不会代理本机 Cursor。只更新门户时可运行 `docker compose -f infrastructure/compose.yaml up -d --build caddy`。
+
+[官方快速部署](https://cloud.tencent.com/document/product/1552/119338) · [配置文件](https://cloud.tencent.com/document/product/1552/127389) · [直接上传](https://cloud.tencent.com/document/product/1552/127371) · [自定义域名](https://cloud.tencent.com/document/product/1552/127404)

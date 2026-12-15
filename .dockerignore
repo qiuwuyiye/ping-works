@@ -1,0 +1,6 @@
+.git
+website/dist
+website/.preview
+website/.local
+*.zip
+**/*.zip

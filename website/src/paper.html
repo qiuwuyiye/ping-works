@@ -1,0 +1,35 @@
+<section class="demo">
+  <h1>Paper Diary</h1>
+  <p>公开试读 · 两篇经典论文的精选导读。待读标记仅在本页有效。</p>
+  <div class="shelf" role="group" aria-label="选择论文">
+    <button data-page="transformer" aria-pressed="true">Transformer</button>
+    <button data-page="lora" aria-pressed="false">LoRA</button>
+  </div>
+  <div class="spread reading">
+    <div aria-live="polite">
+      <article id="transformer">
+        <small>Vaswani et al. · 2017</small>
+        <h2>Attention Is All You Need</h2>
+        <h3>不按顺序逐字阅读，模型怎么理解一句话？</h3>
+        <p>把每个词投影成查询、键和值。查询与所有键匹配，决定该从哪些位置多取一点信息。再加上位置编码，词序也能参与计算。</p>
+        <p><strong>创新与影响</strong>　用多头注意力取代循环结构，同一层内的词可以并行处理。后来的 BERT 和 GPT 都沿用了这一思路。</p>
+        <p><strong>精读提示</strong>　看图 2 的缩放点积注意力。注意力权重能显示信息如何混合，但不能直接解释模型做出某个预测的原因。</p>
+        <div class="actions"><button data-save aria-pressed="false">＋ 加入待读</button><a href="https://arxiv.org/pdf/1706.03762" target="_blank" rel="noopener noreferrer">阅读 PDF ↗</a></div>
+      </article>
+      <article id="lora" hidden>
+        <small>Hu et al. · 2021</small>
+        <h2>LoRA: Low-Rank Adaptation of Large Language Models</h2>
+        <h3>只训练少量参数，能让大模型学会新任务吗？</h3>
+        <p>冻结模型原来的权重，用两个窄矩阵的乘积表示权重增量。训练时只更新这两个小矩阵，推理时可以把增量合回原权重。</p>
+        <p><strong>创新与影响</strong>　把任务差异保存在轻量的适配器里。多个任务可以共享一个基础模型，降低训练显存和存储开销。</p>
+        <p><strong>精读提示</strong>　先看图 1，再看论文对秩的实验。低秩是对更新空间的约束，并不意味着每一维都能对应某种可解释的能力。</p>
+        <div class="actions"><button data-save aria-pressed="false">＋ 加入待读</button><a href="https://arxiv.org/pdf/2106.09685" target="_blank" rel="noopener noreferrer">阅读 PDF ↗</a></div>
+      </article>
+    </div>
+    <aside>
+      <img width="960" height="540" src="/assets/paper.svg" alt="">
+      <h3>我的待读</h3>
+      <div id="queue" aria-live="polite">还没有标记的论文。</div>
+    </aside>
+  </div>
+</section>
