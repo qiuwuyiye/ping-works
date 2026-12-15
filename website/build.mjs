@@ -8,8 +8,9 @@ const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').rep
 const projects = JSON.parse(read('../projects.json'));
 const preview = process.argv.includes('--preview');
 const local = process.argv.includes('--local');
-if (local && preview) throw Error('Choose either --local or --preview');
-const out = local ? '.local' : 'dist';
+const tunnel = process.argv.includes('--tunnel');
+if ([local, preview, tunnel].filter(Boolean).length > 1) throw Error('Choose just one build mode');
+const out = local ? '.local' : tunnel ? '.tunnel' : 'dist';
 const slugs = new Set();
 const assets = new Set(['mark.svg', 'magic.svg', 'site.css', 'site.js']);
 for (const { slug, cover, url } of projects) {
@@ -23,7 +24,7 @@ for (const { slug, cover, url } of projects) {
 
 const template = read('src/layout.html');
 function render(path, title, description, content) {
-  const homeUrl = local || preview || !path ? '/' : 'https://abracadabra.wang/';
+  const homeUrl = local || tunnel || preview || !path ? '/' : 'https://abracadabra.wang/';
   const data = { title: escape(title), description: escape(description), content, homeUrl,
     nav: path ? `<a href="${homeUrl}">← 返回作品集</a>` : '<a href="#works">作品</a>' };
   mkdirSync(`${out}/${path}`, { recursive: true });
@@ -40,7 +41,12 @@ for (const file of assets) {
 const cards = projects.map(({ slug, title, description, category, cover, url, localUrl, hasPreview }) => {
   const sample = `/${slug}/`;
   if (hasPreview || url === sample) render(`${slug}/`, `${title} · abracadabra`, description, read(`src/${slug}.html`));
-  const href = local && localUrl ? localUrl : (preview && hasPreview ? sample : url);
+  let href = preview && hasPreview ? sample : url;
+  if ((local || tunnel) && localUrl) {
+    const target = new URL(localUrl);
+    if (tunnel) target.port = String(Number(target.port) + 10000);
+    href = target.href;
+  }
   return `<a class="project" href="${escape(href)}">
     <div class="art"><img width="960" height="540" src="/assets/${cover}" alt=""></div>
     <div class="caption">

@@ -12,10 +12,20 @@ sushi.abracadabra.wang {
 	reverse_proxy sushi:8765
 }
 
-# Serves the real Paper Diary web app (localStorage + public metadata fallback),
-# never exposing the local Cursor CLI backend.
-paper.abracadabra.wang {
+# A public visitor must never be able to read or modify the owner's library.
+(paper_static) {
 	root * /srv/paper
-	encode zstd gzip
 	file_server
+}
+
+(paper_private) {
+	basic_auth {
+		reader {$PAPER_PASSWORD_HASH}
+	}
+	reverse_proxy paper:8765
+}
+
+paper.abracadabra.wang {
+	encode zstd gzip
+	import {$PAPER_ROUTE:paper_static}
 }

@@ -1,0 +1,22 @@
+# Compose >= 2.24.4. Use with -f compose.yaml -f compose.private.yaml.
+# Replace, never append to, the public port list. No ACME or domain routing.
+services:
+  caddy:
+    build:
+      args:
+        PORTAL_MODE: --tunnel
+    command: ["caddy", "file-server", "--root", "/srv/portal", "--listen", ":8080"]
+    ports: !override
+      - "127.0.0.1:18787:8080"
+    volumes: !override []
+
+  paper:
+    command: ["python", "-B", "library.py", "--host", "0.0.0.0", "--port", "18765"]
+    environment:
+      PAPER_ORIGIN: ""
+    ports: !override
+      - "127.0.0.1:18765:18765"
+
+  sushi:
+    ports:
+      - "127.0.0.1:18766:8765"

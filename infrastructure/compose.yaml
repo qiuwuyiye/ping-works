@@ -7,6 +7,9 @@ services:
     ports:
       - "80:80"
       - "443:443"
+    environment:
+      PAPER_ROUTE: ${PAPER_ROUTE:-paper_static}
+      PAPER_PASSWORD_HASH: ${PAPER_PASSWORD_HASH:-}
     volumes:
       - caddy_data:/data
       - caddy_config:/config
@@ -18,6 +21,31 @@ services:
           create_host_path: false
     depends_on:
       - sushi
+      - paper
+    restart: unless-stopped
+
+  paper:
+    image: python:3.13-slim
+    working_dir: /app
+    command: ["python", "-B", "library.py", "--host", "0.0.0.0"]
+    environment:
+      PAPER_ORIGIN: https://paper.abracadabra.wang
+    ports:
+      - "127.0.0.1:8765:8765"
+    volumes:
+      - paper_data:/app/.data
+      - type: bind
+        source: ../../paper-diary/library.py
+        target: /app/library.py
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ../../paper-diary/paper-diary.html
+        target: /app/paper-diary.html
+        read_only: true
+        bind:
+          create_host_path: false
     restart: unless-stopped
 
   sushi:
@@ -32,5 +60,6 @@ services:
     restart: unless-stopped
 
 volumes:
+  paper_data:
   caddy_data:
   caddy_config:
